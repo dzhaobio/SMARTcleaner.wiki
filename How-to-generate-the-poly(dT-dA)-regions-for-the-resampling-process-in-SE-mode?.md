@@ -42,7 +42,10 @@ In the result files, there are 13 columns. Columns 1-6 is the query region. Colu
     13	6
 
 Next, we checked the stitched regions against the reference genome to decide the number of mismatches.  
-`SMARTcleaner stitchShortPolyN genome.fa *.closest.Dref`  
+
+`mkdir recalMM && cd recalMM`  
+`SMARTcleaner stitchShortPolyN genome.fa ../*.closest.Dref`  
+
 There are two output files. In one file (*recalMMpolyN.txt), we output the details of the stitched regions for the purpose of quality control. In this file, three additional columns were added: column 14 for the final sequence of stitched regions, column 15 for totol length of the stitched regions, and column 16 for the number of mismatches.
 
     14	tttttttcttctttttttttt
@@ -60,7 +63,7 @@ In another file (*interrupted.bed), we output the stitched regions in the same f
 
 Not all regions stitched together in the result files (*interrupted.bed) can cause false amplification, especially those with many mismatches. We recommend that users further filter the results. Here is the criteria we used: (1) only allow one mismatch; (2) the length for the final region is >= 14.  
 
-`mkdir filt`  
-`for bed in *interrupted.bed; do name=$(basename $bed); perl -F"\t" -lane ' print if ($F[3] =~ /MM1$/ && $F[4] >= 14 ) ' $bed > filt/$name.filt.bed; done`  
+`mkdir filt && cd filt`  
+`for bed in ../*interrupted.bed; do name=$(basename $bed); perl -F"\t" -lane ' print if ($F[3] =~ /MM1$/ && $F[4] >= 14 ) ' $bed > $name.filt.bed; done`  
 
 **Forth, merge the consecutive and interrupted poly(dT/dA) regions**. Finally, we merge the consecutive poly(dT/dA) regions and the stitched poly(dT/dA) regions together. These regions could potentially cause the false amplification. The merged list will be used for the re-sampling process in SE mode.
