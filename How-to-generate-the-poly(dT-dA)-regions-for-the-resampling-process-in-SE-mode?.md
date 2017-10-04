@@ -51,4 +51,6 @@ In another file (*interrupted.bed), we output the stitched regions in the same f
      5	21
      6	+
 
+Not all regions in the stitched together in the result files (*interrupted.bed) can cause false amplification, especially those with many mismatches. We recommend that users further filter the results. Here is the criteria we used: (1) only allow one mismatch; (2) the length for the final region is >= 14.
+
 **Forth, merge the consecutive and interrupted poly(dT/dA) regions**. Finally, we merge the consecutive poly(dT/dA) regions and the stitched poly(dT/dA) regions together. These regions could potentially cause the false amplification. The merged list will be used for the re-sampling process in SE mode.
