@@ -20,6 +20,9 @@ There are six columns in the result files. Columns 1-3 indicate the polyN region
 `for bed in chr*A.bed chr*T.bed; do echo $bed; awk ' $5 < 12 ' $bed > interrupted/$bed; done`  
 
 **Third, stitch the adjacent poly(dT/dA) regions into an interrupted poly(dT/dA) regions**. We first obtain the closest poly(dT/dA) regions for each of them. Note, the poly(dT) and poly(dA) regions are processed separately in separate files. This could be achieved using bedtools2:  
+
+`cd interrupted`  
+`mkdir mergeAdjacentPolyAT && cd mergeAdjacentPolyAT`    
 `for bed in ../*.polyA.bed ../*.polyT.bed; do echo $bed; name=$(basename $bed); bedtools closest -a $bed -b $bed -s -io -D ref -t first > ${name}.closest.Dref; done`  
 
 In the result files, there are 13 columns. Columns 1-6 is the query region. Columns 7-12 is the closest polyN region to the query. Column 13 is the distance of target region to query region.
