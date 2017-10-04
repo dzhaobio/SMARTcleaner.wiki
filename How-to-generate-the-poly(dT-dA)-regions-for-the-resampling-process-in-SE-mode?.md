@@ -14,6 +14,10 @@ We recommend to run this command separately for each chromosome in order to save
 There are six columns in the result files. Columns 1-3 indicate the polyN regions (1-based, both ends inclusive). Column 4 is the label for this region, indicating chromosome, polyN indicator(polyA, polyT, polyG, polyC), and the sequential number. Column 5 is the length of this polyN region. Column 6 is the strand info, which is always "+" for reference genome. After we finish this step, we have four polyN regions files for each chromosome. 
 
 **Second, separate the genomic poly(dT/dA) regions into two groups**. If a region is >=12bp, it is classified into the consecutive group, which could initiate the false priming process by themselves. If a region is <12bp, it is classified into the interrupted group, which could initiate the false priming process jointly with adjacent poly(dT/dA) regions. This step applies to the poly(dT) and poly(dA) regions for each chromosome.
+  
+`mkdir consecutive interrupted`  
+`for bed in chr*A.bed chr*T.bed; do echo $bed; awk ' $5 >= 12 ' $bed > consecutive/$bed; done`  
+`for bed in chr*A.bed chr*T.bed; do echo $bed; awk ' $5 < 12 ' $bed > interrupted/$bed; done`  
 
 **Third, stitch the adjacent poly(dT/dA) regions into an interrupted poly(dT/dA) regions**. We first obtain the closest poly(dT/dA) regions for each of them. Note, the poly(dT) and poly(dA) regions are processed separately in separate files. This could be achieved using bedtools2:  
 `for bed in ../*.polyA.bed ../*.polyT.bed; do echo $bed; name=$(basename $bed); bedtools closest -a $bed -b $bed -s -io -D ref -t first > ${name}.closest.Dref; done`  
