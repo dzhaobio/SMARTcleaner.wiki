@@ -3,7 +3,14 @@ In SE mode, users need to specify the poly(dT/dA) regions for the re-sampling pr
 **First, identify the polyN regions in the genome**. These regions could be obtained using the command below:  
 `SMARTcleaner identifyGenomicPolyN chrN.fa 5`  
 We recommend to run this command separately for each chromosome in order to save time. It will still take a long time for a long chromosome. This command will generate four files: chrN.fa.polyA.bed, chrN.fa.polyC.bed, chrN.fa.polyG.bed, and chrN.fa.polyT.bed. Only chrN.fa.polyA.bed and chrN.fa.polyT.bed are used for cleaning the noise. chrN.fa.polyC.bed and chrN.fa.polyC.bed are used to learn about the frequency of different polyN in a genome. Here is an example for polyT regions in human reference genome hg19:  
-`chr1	11654	11658	chr1polyT1	5	+`  
+
+     1	chr1
+     2	99062
+     3	99068
+     4	chr1polyT232
+     5	7
+     6	+
+
 There are six columns in the result files. Columns 1-3 indicate the polyN regions (1-based, both ends inclusive). Column 4 is the label for this region, indicating chromosome, polyN indicator(polyA, polyT, polyG, polyC), and the sequential number. Column 5 is the length of this polyN region. Column 6 is the strand info, which is always "+" for reference genome. After we finish this step, we have four polyN regions files for each chromosome. 
 
 **Second, separate the genomic poly(dT/dA) regions into two groups**. If a region is >=12bp, it is classified into the consecutive group, which could initiate the false priming process by themselves. If a region is <12bp, it is classified into the interrupted group, which could initiate the false priming process jointly with adjacent poly(dT/dA) regions. This step applies to the poly(dT) and poly(dA) regions for each chromosome.
