@@ -1,8 +1,9 @@
 In SE mode, users need to specify the poly(dT/dA) regions for the re-sampling process. The poly(dT/dA) regions come from two parts: the consecutive poly(dT/dA) regions and the interrupted poly(dT/dA) regions. Users can generate these two parts using the helper function implemented in SMARTcleaner. For human and mouse, we have generated these regions using the pipeline below and put the results in SMARTcleaner repository. For other species, users can generate those regions using the pipeline below.
 
 **First, identify the polyN regions in the genome**. These regions could be obtained using the command below:  
+`cd chromosomes`  
 `SMARTcleaner identifyGenomicPolyN chrN.fa 5`  
-We recommend to run this command separately for each chromosome in order to save time. It will still take a long time for a long chromosome. This command will generate four files: chrN.fa.polyA.bed, chrN.fa.polyC.bed, chrN.fa.polyG.bed, and chrN.fa.polyT.bed. Only chrN.fa.polyA.bed and chrN.fa.polyT.bed are used for cleaning the noise. chrN.fa.polyC.bed and chrN.fa.polyC.bed are used to learn about the frequency of different polyN in a genome. Here is an example for polyT regions in human reference genome hg19:  
+We recommend to run this command separately for each chromosome in order to save time. It may still take a long time for a long chromosome. This command will generate four files: chrN.fa.polyA.bed, chrN.fa.polyC.bed, chrN.fa.polyG.bed, and chrN.fa.polyT.bed. Only chrN.fa.polyA.bed and chrN.fa.polyT.bed are used for cleaning the noise. chrN.fa.polyC.bed and chrN.fa.polyC.bed are used to learn about the frequency of different polyN in a genome. Here is an example for polyT regions in human reference genome hg19:  
 
      1	chr1
      2	99062
