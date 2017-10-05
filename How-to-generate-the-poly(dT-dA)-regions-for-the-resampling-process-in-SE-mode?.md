@@ -3,7 +3,7 @@ In SE mode, users need to specify the poly(dT/dA) regions for the re-sampling pr
 **First, identify the polyN regions in the genome**. These regions could be obtained using the command below:  
 `cd chromosomes`  
 `SMARTcleaner identifyGenomicPolyN chrN.fa 5`  
-We recommend to run this command separately for each chromosome in order to save time. It may still take a long time for a long chromosome. This command will generate four files: chrN.fa.polyA.bed, chrN.fa.polyC.bed, chrN.fa.polyG.bed, and chrN.fa.polyT.bed. Only chrN.fa.polyA.bed and chrN.fa.polyT.bed are used for cleaning the noise. chrN.fa.polyC.bed and chrN.fa.polyC.bed are used to learn about the frequency of different polyN in a genome. Here is an example for polyT regions in human reference genome hg19:  
+We recommend to run this command separately for each chromosome in order to save time. It may still take a long time for a long chromosome, eg. human and mouse chromosomes. For small genomes eg. yeast genome, users can run it with the whole genome. This command will generate four files: chrN.fa.polyA.bed, chrN.fa.polyC.bed, chrN.fa.polyG.bed, and chrN.fa.polyT.bed. Only chrN.fa.polyA.bed and chrN.fa.polyT.bed are used for cleaning the noise. chrN.fa.polyC.bed and chrN.fa.polyC.bed are used to learn about the frequency of different polyN in a genome. Here is an example for polyT regions in human reference genome hg19:  
 
      1	chr1
      2	99062
