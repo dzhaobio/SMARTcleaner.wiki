@@ -1,3 +1,3 @@
 PE mode
 
-(sup meth)
+bowtie/bowtie2
