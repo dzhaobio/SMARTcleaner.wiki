@@ -3,7 +3,7 @@ In SE mode, users need to specify the poly(dT/dA) regions for the re-sampling pr
 **First, identify the polyN regions in the genome**. These regions could be obtained using the command below:  
 `cd chromosomes`  
 `SMARTcleaner identifyGenomicPolyN chrN.fa 5`  
-Users can run this command on the whole genome or each chromosomes separately. This command will generate four files: chrN.fa.polyA.bed, chrN.fa.polyC.bed, chrN.fa.polyG.bed, and chrN.fa.polyT.bed. Only chrN.fa.polyA.bed and chrN.fa.polyT.bed are used for cleaning the noise. chrN.fa.polyC.bed and chrN.fa.polyC.bed are used to learn about the frequency of different polyN in a genome. Here is an example for polyT regions in human reference genome hg19:  
+Users can run this command on the whole genome or each chromosome separately. This command will generate four files: chrN.fa.polyA.bed, chrN.fa.polyC.bed, chrN.fa.polyG.bed, and chrN.fa.polyT.bed. Only chrN.fa.polyA.bed and chrN.fa.polyT.bed are used for cleaning the noise. chrN.fa.polyC.bed and chrN.fa.polyC.bed are used to learn about the frequency of different polyN in a genome. Here is an example for polyT regions in human reference genome hg19:  
 
      1	chr1
      2	99062
@@ -67,4 +67,4 @@ Not all regions stitched together in the result files (*interrupted.bed) can cau
 `mkdir filt && cd filt`  
 `for bed in ../*interrupted.bed; do name=$(basename $bed); perl -F"\t" -lane ' print if ($F[3] =~ /MM1$/ && $F[4] >= 14 ) ' $bed > $name.filt.bed; done`  
 
-**Forth, merge the consecutive and interrupted poly(dT/dA) regions**. Finally, we merge the consecutive poly(dT/dA) regions and the stitched poly(dT/dA) regions together. These regions could potentially cause the false amplification. The merged list will be used for the re-sampling process in SE mode.
+**Forth, merge the consecutive and interrupted poly(dT/dA) regions**. Finally, we merge the consecutive poly(dT/dA) regions and the stitched poly(dT/dA) regions together, and sort these regions by coordinates (sort -k1,1 -k2,2n). These regions could potentially cause the false amplification. The merged list will be used for the re-sampling process in SE mode.
