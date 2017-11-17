@@ -1,1 +1,0 @@
-In SE mode, users need to decide the region size around poly(dT/dA) sites for re-sampling the falsely primed fragments.
