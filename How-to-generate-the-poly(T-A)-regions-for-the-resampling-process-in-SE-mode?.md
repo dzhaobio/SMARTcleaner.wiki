@@ -1,4 +1,4 @@
-In SE mode, users need to specify the poly(dT/dA) regions for the re-sampling process. The poly(dT/dA) regions come from two parts: the consecutive poly(dT/dA) regions and the interrupted poly(dT/dA) regions. Users can generate these two parts using the helper function implemented in SMARTcleaner. For human and mouse, we have generated these regions using the pipeline below and put the results in SMARTcleaner repository. For other species, users can generate those regions using the pipeline below.
+In SE mode, users need to specify the poly(T/A) regions for the re-sampling process. The poly(T/A) regions come from two parts: the consecutive poly(T/A) regions and the interrupted poly(T/A) regions. Users can generate these two parts using the helper function implemented in SMARTcleaner. For human and mouse, we have generated these regions using the pipeline below and put the results in SMARTcleaner repository. For other species, users can generate those regions using the pipeline below.
 
 **First, identify the polyN regions in the genome**. These regions could be obtained using the command below:  
 `cd chromosomes`  
@@ -14,13 +14,13 @@ Users can run this command on the whole genome or each chromosome separately. Th
 
 There are six columns in the result files. Columns 1-3 indicate the polyN regions (1-based, both ends inclusive). Column 4 is the label for this region, indicating chromosome, polyN indicator(polyA, polyT, polyG, polyC), and the sequential number. Column 5 is the length of this polyN region. Column 6 is the strand info, which is always "+" for reference genome. After we finish this step, we have four polyN regions files for each chromosome. 
 
-**Second, separate the genomic poly(dT/dA) regions into two groups**. If a region is >=12bp, it is classified into the consecutive group, which could initiate the false priming process by themselves. If a region is <12bp, it is classified into the interrupted group, which could initiate the false priming process jointly with adjacent poly(dT/dA) regions. This step applies to the poly(dT) and poly(dA) regions for each chromosome.
+**Second, separate the genomic poly(T/A) regions into two groups**. If a region is >=12bp, it is classified into the consecutive group, which could initiate the false priming process by themselves. If a region is <12bp, it is classified into the interrupted group, which could initiate the false priming process jointly with adjacent poly(T/A) regions. This step applies to the poly(T) and poly(A) regions for each chromosome.
   
 `mkdir consecutive interrupted`  
 `for bed in chr*A.bed chr*T.bed; do echo $bed; awk ' $5 >= 12 ' $bed > consecutive/$bed; done`  
 `for bed in chr*A.bed chr*T.bed; do echo $bed; awk ' $5 < 12 ' $bed > interrupted/$bed; done`  
 
-**Third, stitch the adjacent poly(dT/dA) regions into an interrupted poly(dT/dA) regions**. We first obtain the closest poly(dT/dA) regions for each of them. Note, the poly(dT) and poly(dA) regions are processed separately in separate files. This could be achieved using bedtools2:  
+**Third, stitch the adjacent poly(T/A) regions into an interrupted poly(T/A) regions**. We first obtain the closest poly(T/A) regions for each of them. Note, the poly(T) and poly(A) regions are processed separately in separate files. This could be achieved using bedtools2:  
 
 `cd interrupted`  
 `mkdir mergeAdjacentPolyAT && cd mergeAdjacentPolyAT`    
@@ -67,4 +67,4 @@ Not all regions stitched together in the result files (*interrupted.bed) can cau
 `mkdir filt && cd filt`  
 `for bed in ../*interrupted.bed; do name=$(basename $bed); perl -F"\t" -lane ' print if ($F[3] =~ /MM1$/ && $F[4] >= 14 ) ' $bed > $name.filt.bed; done`  
 
-**Forth, merge the consecutive and interrupted poly(dT/dA) regions**. Finally, we merge the consecutive poly(dT/dA) regions and the stitched poly(dT/dA) regions together, and sort these regions by coordinates (sort -k1,1 -k2,2n). These regions could potentially cause the false amplification. The merged list will be used for the re-sampling process in SE mode.
+**Forth, merge the consecutive and interrupted poly(T/A) regions**. Finally, we merge the consecutive poly(T/A) regions and the stitched poly(T/A) regions together, and sort these regions by coordinates (sort -k1,1 -k2,2n). These regions could potentially cause the false amplification. The merged list will be used for the re-sampling process in SE mode.
